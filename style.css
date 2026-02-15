@@ -1,0 +1,770 @@
+
+body{
+    font-family: Arial;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+.secao{
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom:15px;
+}
+
+.secao h3{
+    margin-top:0;
+}
+
+/* ===== COMPONENTES GLOBAIS ===== */
+.lista-componentes-globais{
+    display:grid;
+    gap:8px;
+}
+
+.topo{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+select, input, button{
+    padding:8px 12px;
+    border:1px solid #ddd;
+    border-radius:4px;
+    font-size:14px;
+}
+
+input{
+    flex:1;
+    min-width:150px;
+}
+
+button{
+    cursor:pointer;
+    background:#3498db;
+    color:white;
+    border:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+/* ===== ESCOLAS ===== */
+.lista-escolas{
+    display:grid;
+    gap:10px;
+}
+
+.escola-item{
+    background:#f9f9f9;
+    padding:12px;
+    border-radius:6px;
+    border-left:4px solid #3498db;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.escola-item strong{
+    flex:1;
+}
+
+.turmas-list{
+    flex:1;
+    font-size:14px;
+}
+
+.escola-item button{
+    padding:6px 10px;
+    font-size:12px;
+    background:#e74c3c;
+}
+
+.escola-item button:first-child{
+    background:#27ae60;
+}
+
+/* ===== COMPONENTES ===== */
+.lista-componentes{
+    background:#f9f9f9;
+    padding:15px;
+    border-radius:6px;
+    margin:15px 0;
+}
+
+.lista-componentes h4{
+    margin-top:0;
+    margin-bottom:10px;
+    color:#2c3e50;
+}
+
+.componente-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px;
+    background:white;
+    border-radius:4px;
+    margin-bottom:8px;
+    border-left:3px solid #f39c12;
+}
+
+.componente-item span{
+    flex:1;
+}
+
+.componente-item button{
+    padding:5px 10px;
+    font-size:12px;
+    margin-left:5px;
+}
+
+.componente-item button:last-child{
+    background:#e74c3c;
+}
+
+/* ===== CALENDÁRIO ===== */
+.calendario{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:15px;
+    margin:20px 0;
+}
+
+.mes-container{
+    background:white;
+    padding:10px;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.mes-titulo{
+    text-align:center;
+    font-weight:bold;
+    background:#2c3e50;
+    color:white;
+    padding:8px;
+    border-radius:6px;
+    margin-bottom:8px;
+}
+
+.dias-semana{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap:3px;
+    margin-bottom:5px;
+}
+
+.dias-semana div{
+    text-align:center;
+    font-size:12px;
+    font-weight:bold;
+    padding:4px 0;
+    background:#ecf0f1;
+    border-radius:4px;
+}
+
+.mes{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap:3px;
+}
+
+.dia{
+    padding:8px;
+    text-align:center;
+    border-radius:5px;
+    font-size:12px;
+    cursor:pointer;
+    background:#ecf0f1;
+    transition:0.2s;
+    min-height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.dia:hover{
+    transform:scale(1.05);
+}
+
+.dia.vazio{
+    background:transparent;
+    cursor:default;
+}
+
+.dia.vazio:hover{
+    transform:none;
+}
+
+.letivo{ background:#2ecc71; color:white; }
+.feriado{ background:#e74c3c; color:white; }
+.ponto{ background:#f1c40f; }
+.sabado{ background:#3498db; color:white; }
+
+/* ===== TOTAIS ===== */
+.totais{
+    margin:20px 0;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:10px;
+}
+
+.totais div, .total-anual{
+    background:white;
+    padding:12px;
+    border-radius:6px;
+    border-left:4px solid #3498db;
+    box-shadow:0 1px 3px rgba(0,0,0,0.1);
+}
+
+.totais-anuais{
+    margin:20px 0;
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap:15px;
+}
+
+.total-anual{
+    background:white;
+    padding:15px;
+    border-radius:6px;
+    border-left:4px solid #27ae60;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.total-anual strong{
+    display:block;
+    margin-bottom:8px;
+    color:#2c3e50;
+}
+
+.tabela-totais{
+    width:100%;
+    border-collapse:collapse;
+    margin:10px 0;
+    font-size:12px;
+}
+
+.tabela-totais th, .tabela-totais td{
+    border:1px solid #ddd;
+    padding:6px;
+    text-align:right;
+}
+
+.tabela-totais th{
+    background:#ecf0f1;
+    font-weight:bold;
+    text-align:left;
+}
+
+.tabela-totais td:first-child, .tabela-totais th:first-child{
+    text-align:left;
+}
+
+.total-final{
+    background:#27ae60;
+    color:white;
+    padding:10px;
+    border-radius:4px;
+    font-weight:bold;
+    margin-top:10px;
+    text-align:center;
+}
+
+/* ===== MODAL ===== */
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+.modal-content{
+    background:white;
+    padding:25px;
+    border-radius:8px;
+    width:90%;
+    max-width:400px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+.modal-content h3{
+    margin-top:0;
+    margin-bottom:15px;
+    color:#2c3e50;
+}
+
+.modal-content select,
+.modal-content div {
+    margin-bottom:10px;
+}
+
+.modal-content label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+.modal-content button{
+    margin-right:10px;
+}
+
+.dias-semana{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap:3px;
+    margin-bottom:5px;
+}
+
+.dias-semana div{
+    text-align:center;
+    font-size:12px;
+    font-weight:bold;
+    padding:4px 0;
+    background:#ecf0f1;
+    border-radius:4px;
+}
+
+
+.mes{
+    display:grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap:3px;
+}
+
+.dia{
+    padding:8px;
+    text-align:center;
+    border-radius:5px;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.letivo{ background:#2ecc71; color:white; }
+.feriado{ background:#e74c3c; color:white; }
+.ponto{ background:#f1c40f; }
+.sabado{ background:#3498db; color:white; }
+
+.totais{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:10px;
+}
+
+.modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    width:300px;
+}
+
+/* ===== LISTA DE ESCOLAS COM LINKS ===== */
+.lista-escolas-links{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap:15px;
+}
+
+.escola-link-container{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.escola-link{
+    display:block;
+    background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color:white;
+    padding:20px;
+    border-radius:8px 8px 0 0;
+    text-decoration:none;
+    cursor:pointer;
+    text-align:center;
+    font-weight:bold;
+    font-size:16px;
+    transition:0.3s;
+    box-shadow:0 4px 8px rgba(0,0,0,0.2);
+    border:none;
+    flex:1;
+}
+
+.escola-link:hover{
+    transform:translateY(-5px);
+    box-shadow:0 6px 12px rgba(0,0,0,0.3);
+}
+
+.escola-link-turmas{
+    font-size:12px;
+    color:rgba(255,255,255,0.8);
+    margin-top:8px;
+}
+
+.escola-link-acoes{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    background:#f0f0f0;
+    padding:8px;
+    border-radius:0 0 8px 8px;
+    justify-content:center;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ===== MODAL ESCOLA DETALHES ===== */
+.modal-escola{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+    overflow:auto;
+}
+
+.modal-escola-content{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    max-width:900px;
+    width:95%;
+    max-height:90vh;
+    overflow:auto;
+    box-shadow:0 8px 32px rgba(0,0,0,0.3);
+    position:relative;
+}
+
+.fechar-modal-escola{
+    position:absolute;
+    top:15px;
+    right:15px;
+    background:none;
+    border:none;
+    font-size:28px;
+    cursor:pointer;
+    color:#7f8c8d;
+    transition:0.3s;
+}
+
+.fechar-modal-escola:hover{
+    color:#2c3e50;
+}
+
+/* ===== DETALHES ESCOLA ===== */
+#detalhesEscola h2{
+    margin-top:0;
+    color:#2c3e50;
+    border-bottom:3px solid #667eea;
+    padding-bottom:10px;
+}
+
+.turma-container{
+    background:#f8f9fa;
+    padding:15px;
+    border-radius:8px;
+    margin:20px 0;
+    border-left:4px solid #667eea;
+}
+
+.turma-container h3{
+    margin-top:0;
+    color:#667eea;
+}
+
+.componentes-turma{
+    background:white;
+    padding:12px;
+    border-radius:6px;
+    margin:10px 0;
+}
+
+.componente-turma-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 0;
+    border-bottom:1px solid #ecf0f1;
+}
+
+.componente-turma-item:last-child{
+    border-bottom:none;
+}
+
+.componente-turma-info{
+    flex:1;
+}
+
+.componente-turma-info strong{
+    display:block;
+    color:#2c3e50;
+}
+
+.componente-turma-info small{
+    color:#95a5a6;
+    font-size:12px;
+}
+
+.sem-dados{
+    background:#fff3cd;
+    padding:15px;
+    border-radius:6px;
+    color:#856404;
+    border-left:4px solid #ffc107;
+}
+
+/* ===== FORMULÁRIOS NO MODAL ===== */
+.form-adicionar-turma{
+    background:#e8f4f8;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+    border-left:4px solid #3498db;
+}
+
+.form-adicionar-turma h3{
+    margin-top:0;
+    margin-bottom:10px;
+    color:#2980b9;
+}
+
+.form-adicionar-turma input{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border:1px solid #bdc3c7;
+    border-radius:4px;
+    box-sizing:border-box;
+}
+
+.form-adicionar-turma button{
+    width:100%;
+    padding:10px;
+    background:#3498db;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.form-adicionar-turma button:hover{
+    background:#2980b9;
+}
+
+/* ===== TURMA HEADER ===== */
+.turma-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.turma-header h3{
+    margin:0;
+    flex:1;
+}
+
+.turma-acoes{
+    display:flex;
+    gap:5px;
+}
+
+/* ===== FORMULÁRIO ADICIONAR COMPONENTE ===== */
+.form-adicionar-componente{
+    background:#f0f0f0;
+    padding:12px;
+    border-radius:6px;
+    margin:12px 0;
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.form-adicionar-componente h4{
+    margin:0;
+    min-width:120px;
+    font-size:14px;
+}
+
+.form-adicionar-componente select{
+    flex:1;
+    padding:8px;
+    border:1px solid #bdc3c7;
+    border-radius:4px;
+}
+
+.form-adicionar-componente button{
+    padding:8px 15px;
+    background:#27ae60;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:bold;
+    white-space:nowrap;
+    transition:0.3s;
+}
+
+.form-adicionar-componente button:hover{
+    background:#229954;
+}
+
+/* ===== COMPONENTE TURMA ITEM COM AÇÕES ===== */
+.componente-turma-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px;
+    background:white;
+    border-radius:4px;
+    margin:8px 0;
+    border-left:3px solid #f39c12;
+}
+
+.componente-turma-info{
+    flex:1;
+}
+
+.componente-turma-info strong{
+    display:block;
+    color:#2c3e50;
+}
+
+.componente-turma-info small{
+    color:#95a5a6;
+    font-size:12px;
+}
+
+.componente-acoes{
+    display:flex;
+    gap:5px;
+}
+
+/* ===== BOTÕES PEQUENOS ===== */
+.btn-small{
+    padding:6px 10px;
+    font-size:13px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.2s;
+    white-space:nowrap;
+}
+
+.btn-editar{
+    background:#3498db;
+    color:white;
+}
+
+.btn-editar:hover{
+    background:#2980b9;
+}
+
+.btn-deletar{
+    background:#e74c3c;
+    color:white;
+}
+
+.btn-deletar:hover{
+    background:#c0392b;
+}
+
+/* ===== RESUMO DE HORAS ===== */
+.resumo-horas{
+    background:#e8f5e9;
+    padding:15px;
+    border-radius:8px;
+    margin:15px 0;
+    border-left:4px solid #27ae60;
+}
+
+.resumo-horas h4{
+    margin-top:0;
+    margin-bottom:12px;
+    color:#1b5e20;
+}
+
+.tabela-resumo-horas{
+    width:100%;
+    border-collapse:collapse;
+    font-size:11px;
+    background:white;
+    border-radius:4px;
+    overflow:hidden;
+}
+
+.tabela-resumo-horas th{
+    background:#27ae60;
+    color:white;
+    padding:8px 5px;
+    text-align:right;
+    font-weight:bold;
+}
+
+.tabela-resumo-horas th:first-child{
+    text-align:left;
+}
+
+.tabela-resumo-horas td{
+    padding:8px 5px;
+    border-bottom:1px solid #ddd;
+    text-align:right;
+}
+
+.tabela-resumo-horas td:first-child{
+    text-align:left;
+    font-weight:500;
+}
+
+.tabela-resumo-horas tr:hover{
+    background:#f1f8e9;
+}
+
+.tabela-resumo-horas tr:last-child td{
+    border-bottom:2px solid #27ae60;
+    background:#f1f8e9;
+    font-weight:bold;
+}
+

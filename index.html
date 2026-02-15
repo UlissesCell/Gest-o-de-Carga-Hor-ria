@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Calendário Letivo</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Calendário Letivo</h1>
+
+<!-- Seção de Escolas (Links) -->
+<div class="container-escolas">
+    <div class="secao">
+        <h3>🏫 Escolas</h3>
+        <div id="listaEscolasLinks" class="lista-escolas-links"></div>
+    </div>
+</div>
+
+<hr>
+
+<!-- Modal de Detalhes da Escola -->
+<div class="modal-escola" id="modalEscola">
+    <div class="modal-escola-content">
+        <button class="fechar-modal-escola" onclick="fecharModalEscola()">✕</button>
+        <div id="detalhesEscola"></div>
+    </div>
+</div>
+
+<hr>
+
+<!-- Seção de Calendário Global da Rede -->
+<div class="container-escolas">
+    <div class="secao">
+        <h3>📅 Calendário da Rede (Compartilhado)</h3>
+        <div class="topo">
+            <select id="ano" onchange="trocaAnoCalendario()">
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+            </select>
+            <span style="color:#666; font-size:14px;">* Clique nos dias para marcar como Letivo, Feriado, Ponto Facultativo ou Sábado Letivo</span>
+            <button id="btnDesfazer" onclick="desfazerUltimaMudanca()" style="margin-left:auto;">Desfazer Último</button>
+        </div>
+        
+        <div class="calendario" id="calendario"></div>
+
+        <h3 style="margin-top:20px;">Totais por Mês</h3>
+        <div class="totais" id="totaisMes"></div>
+    </div>
+</div>
+
+<hr>
+
+<!-- Seção de Componentes Globais da Rede -->
+<div class="container-escolas">
+    <div class="secao">
+        <h3>📚 Componentes da Rede</h3>
+        <div class="topo">
+            <input type="text" id="nomeCompGlobal" placeholder="Nome do Componente">
+            <input type="number" id="segGlobal" placeholder="Seg" min="0">
+            <input type="number" id="terGlobal" placeholder="Ter" min="0">
+            <input type="number" id="quaGlobal" placeholder="Qua" min="0">
+            <input type="number" id="quiGlobal" placeholder="Qui" min="0">
+            <input type="number" id="sexGlobal" placeholder="Sex" min="0">
+            <button onclick="adicionarComponenteGlobal()">Adicionar</button>
+        </div>
+        
+        <div id="listaComponentesGlobais" class="lista-componentes-globais"></div>
+    </div>
+</div>
+
+<hr>
+
+<!-- Seção de Escolas e Turmas -->
+<div class="container-escolas">
+    <div class="secao">
+        <h3>🏫 Escolas e Turmas</h3>
+        <div class="topo">
+            <input type="text" id="novaEscola" placeholder="Nome da Escola">
+            <button onclick="adicionarEscola()">Adicionar Escola</button>
+        </div>
+        
+        <div id="listaEscolas" class="lista-escolas"></div>
+    </div>
+</div>
+
+<hr>
+
+<!-- Seção de Seleção de Turma -->
+<div class="container-escolas">
+    <div class="secao">
+        <h3>👥 Selecionar Turma</h3>
+        <div class="topo">
+            <select id="escolaSelecionada" onchange="atualizarTurmas()">
+                <option value="">Selecionar Escola</option>
+            </select>
+
+            <select id="turmaSelecionada" onchange="carregarTurma()">
+                <option value="">Selecionar Turma</option>
+            </select>
+        </div>
+
+        <h3 style="margin-top:15px;">Componentes da Turma</h3>
+        <div class="topo">
+            <select id="selecionarComponente">
+                <option value="">-- Selecionar Componente --</option>
+            </select>
+            <button onclick="adicionarComponenteTurma()">Adicionar à Turma</button>
+        </div>
+
+        <div id="listaComponentes" class="lista-componentes"></div>
+
+        <h3 style="margin-top:20px;">Totais Anuais por Componente</h3>
+        <div class="totais-anuais" id="totaisAnuais"></div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+<div class="modal-content">
+<h3>Selecionar tipo</h3>
+
+<select id="tipoDia">
+<option value="letivo">🟢 Letivo</option>
+<option value="feriado">🔴 Feriado</option>
+<option value="ponto">🟡 Ponto Facultativo</option>
+<option value="sabado">🔵 Sábado Letivo</option>
+<option value="normal">⚪ Normal (sem marcação)</option>
+</select>
+
+<div id="sabadoOpcao" style="display:none;margin-top:10px;">
+<label>Corresponde a:</label>
+<select id="diaCorrespondente">
+<option value="1">Segunda</option>
+<option value="2">Terça</option>
+<option value="3">Quarta</option>
+<option value="4">Quinta</option>
+<option value="5">Sexta</option>
+</select>
+</div>
+
+<br><br>
+<button onclick="salvarDia()">Salvar</button>
+<button onclick="fecharModal()">Cancelar</button>
+</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
